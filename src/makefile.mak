@@ -12,13 +12,13 @@ debug:
 
 	..\cdrom\buildcd.exe -l -i..\cdrom\temp.img ..\cdrom\CONF.CTI
 	..\cdrom\stripiso.exe s 2352 ..\cdrom\temp.img ..\cdrom\GAME.ISO
-	del CDW900E.TOC
-	del QSHEET.TOC
-	del ..\cdrom\TEMP.IMG 
-   	del mem.map
-	del main.sym
-	del main.exe
-	del main.cpe
+	-del CDW900E.TOC
+	-del QSHEET.TOC
+	-del ..\cdrom\TEMP.IMG 
+   	-del mem.map
+	-del main.sym
+	-del main.exe
+	-del main.cpe
 
 prod:
 	ccpsx $(CFLAGS) *.c $(LIBS) -omain.cpe,main.sym,mem.map
@@ -26,13 +26,13 @@ prod:
 
 	..\cdrom\buildcd.exe -l -i..\cdrom\temp.img ..\cdrom\CONF.CTI
 	..\cdrom\stripiso.exe s 2352 ..\cdrom\temp.img ..\cdrom\GAME.ISO
-	del CDW900E.TOC
-	del QSHEET.TOC
-	del ..\cdrom\TEMP.IMG 
-   	del mem.map
-	del main.sym
-	del main.exe
-	del main.cpe
+	-del CDW900E.TOC
+	-del QSHEET.TOC
+	-del ..\cdrom\TEMP.IMG 
+   	-del mem.map
+	-del main.sym
+	-del main.exe
+	-del main.cpe
 
 all: debug 
 
@@ -42,8 +42,8 @@ all: debug
 
 	..\cdrom\buildcd.exe -l -i..\cdrom\temp.img ..\cdrom\CONF.CTI
 	..\cdrom\stripiso.exe s 2352 ..\cdrom\temp.img ..\cdrom\GAME.ISO
-	del CDW900E.TOC
-	del QSHEET.TOC
-	del ..\cdrom\TEMP.IMG 
-	del main.exe
-	del main.cpe
+	-del CDW900E.TOC
+	-del QSHEET.TOC
+	-del ..\cdrom\TEMP.IMG 
+	-del main.exe
+	-del main.cpe

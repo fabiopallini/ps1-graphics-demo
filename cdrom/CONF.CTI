@@ -1,8 +1,8 @@
 ; === dosbox path ===
-;Define root C:\projects\demo
+Define root C:\
 
 ; === windows 9x/NT path ===
-Define root Z:\demo
+;Define root Z:\demo
 
 Define LicensePath [root]\CDROM\
 Define LicenseFile LICENSEE.DAT 
@@ -152,6 +152,16 @@ Disc CDROMXA_PSX ;the disk format
 						Source [root]\data\stages\BG7_1.TIM
 					EndFile
 
+					File BG8_0.TIM
+						XAFileAttributes Form1 Data
+						Source [root]\data\stages\BG8_0.tim
+					EndFile
+
+					File BG8_1.TIM
+						XAFileAttributes Form1 Data
+						Source [root]\data\stages\BG8_1.tim
+					EndFile
+
 					File CUBE.OBJ
 						XAFileAttributes Form1 Data
 						Source [root]\data\CUBE.OBJ
@@ -205,7 +215,7 @@ Disc CDROMXA_PSX ;the disk format
 				EndDirectory
 
 				Directory CHAR1 
-					File TEX.TIM ;vram 640 0
+					File TEX.TIM ;vram 832 256
 						XAFileAttributes Form1 Data
 						Source [root]\data\chars\char1\TEX.TIM
 					EndFile

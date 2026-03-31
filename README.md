@@ -1,5 +1,7 @@
 # PlayStation 1 3D graphics demo
 
+This project was proudly written by hand from 2019 to 2026.
+
 ### Features
 
 - Render 3D
@@ -17,12 +19,15 @@
 - Psy-Q SDK
 
 ## Config
+  For DOSBox, use the setup below. For native Windows builds:
+
   1. Download Psy-Q from psxdev.net, make a "temp" and "psyq" folder under C:\ 
   2. Copy the folders "include", "lib" and "bin" from the sdk to C:\psyq\
   3. Execute PSPATH.BAT (this file is in the psyq folder) if you are on Windows 9x,  
      instead if you are on Windows NT (Windows 2000, XP),  
      you need to add the paths and variables inside PSPATH.BAT to the environment variables settings.
-  4. copy the data folder from the last release, place it in the project directory (alongside src and cdrom)
+  4. Download `data.zip` from the latest release, extract it, and place the extracted folder in the  
+     project directory (alongside `src` and `cdrom`).
 
 ## Build stages.bin
   stages.bin is a binary file that contains all the pre-rendered background data.  
@@ -31,8 +36,8 @@
   This file will be included in the ISO and will be read to load all the necessary background data.  
   You must have GCC and Make installed to be able to run the compilation command:
   ```console
-  cd path/of/project/gen_stages
-  make run
+  cd path/of/project/stages
+  make build
   ```
 
 ## Compile on Windows (9x/2000/XP) and make game.iso file with buildcd.exe
@@ -48,23 +53,34 @@
 
 ## Compile on DosBox and make game.iso file with buildcd.exe
   (good enough for developing)
-  1. Install dosbox in your system
-  2. launch the following command from the project's root 
-  ```console
-  dosbox -conf dos.conf
-  ```
 
-## Burn CD-ROM and Add License
- To burn a CD-ROM to play on a real PS1, first patch the ISO with DiscPatcher.exe. The program can be found inside the CDROM folder.  
- Select the PSX console and Europe region, then burn the ISO with ImgBurn or any CD burner that supports DAO (Disc-at-Once).
+1. Install DOSBox-X or DOSBox on your system, or DOSBox-X via Flatpak (`com.dosbox_x.DOSBox-X`). `build.sh` detects it automatically, preferring native DOSBox-X, then native DOSBox, then Flatpak.
+2. Edit the two paths in `dos.conf`:
+   ```ini
+   mount c /path/to/project
+   mount d /path/to/sdk
+   ```
+   The SDK directory must contain `psyq` (compiler tools), `include`, `lib` and `temp`.
+3. Keep `cd \src` in `dos.conf` and `Define root C:\` in `cdrom/CONF.CTI`. The project folder can have any name.
+4. On Linux, run from the project directory:
+   ```bash
+   bash build.sh
+   ```
+
+   On Windows, run from PowerShell or Command Prompt (DOSBox-X must be in `PATH`):
+   ```console
+   dosbox-x -conf dos.conf
+   ```
+   For DOSBox, use `dosbox -conf dos.conf`. In `dos.conf`, use Windows paths for the mounts, for example `mount c "C:\projects\mygame"` and `mount d "C:\sdk"`.
+
+Check `src/BUILD.LOG` for errors. The generated image is `cdrom/GAME.ISO`.
+
+## Burn CD-ROM
+ Burn the ISO with ImgBurn or any CD burner that supports DAO (Disc-at-Once).
 
 
-## Follow me on [YouTube](https://www.youtube.com/@FabioPallini88) 
+![demo hallway](screenshots/screen1.png)
 
-![Screenshot from 2024-09-06 14-23-43](https://github.com/user-attachments/assets/e36a3d23-df61-4aab-bec0-6a5f0675e954)  
+![demo battle](screenshots/screen2.png)
 
-![Screenshot from 2024-09-06 14-23-59](https://github.com/user-attachments/assets/a7098b3c-293a-4b67-9a71-7cd460ceaa79)  
-
-![ps1-crt](https://github.com/user-attachments/assets/ef00f207-4406-4ba7-a5cd-1a82c3304838)  
-
-![screen3](https://user-images.githubusercontent.com/8449266/84420744-c4da7600-ac1a-11ea-90af-86e16c00ec95.gif)
+![demo forest](screenshots/screen3.png)

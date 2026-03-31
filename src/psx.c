@@ -1,5 +1,14 @@
 #include "psx.h"
 
+Camera camera;
+Scene scene;
+Font *font;
+VagSong vagSong;
+volatile int DSR_callback_id;
+u_long pad;
+u_long opad;
+Balloon balloon;
+
 //#define SUB_STACK 0x80180000 /* stack for sub-thread. update appropriately. */
 #define SUB_STACK_SIZE 0x4000 // 8KB
 //#define SUB_STACK_SIZE 0x8000 // 16KB
@@ -200,8 +209,9 @@ void sprite_set_uv(Sprite *sprite, int x, int y, int w, int h){
 	int x0, y0, x1, y1;
 	x0 = x;
 	y0 = y;
-	x1 = x + w;
-	y1 = y + h;
+	/* UV coordinates are inclusive and stored as 8-bit values on PS1. */
+	x1 = x + w - 1;
+	y1 = y + h - 1;
 	w = w;
 	y = y;
 	if(sprite->mirror_h){
@@ -1273,7 +1283,7 @@ void psClear(){
 
 void psDisplay(){
 	opad = pad;
-	FntFlush(0);
+
 	DrawSync(0);
 	// comment VSync(0) if ChangeTh(sub_th) is running
 	ChangeTh(sub_th);
@@ -1282,6 +1292,8 @@ void psDisplay(){
 	PutDrawEnv(&drawenv[dispid]);
 	//DrawOTag(ot);
 	DrawOTag(ot+OTSIZE-1);
+	/* Submit BIOS text after the scene so backgrounds cannot cover it. */
+	FntFlush(0);
 	//FntPrint(font_id, "free time = %d\n", count2 - count1);
 	count1 = count2;
 	otIndex = 1;
