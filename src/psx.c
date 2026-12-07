@@ -1174,7 +1174,7 @@ void clearVRAM()
 void fntColor()
 {
 	CVECTOR fntColor = { 255, 255, 255 };
-	CVECTOR fntColorBG = { 0, 0, 255};
+	CVECTOR fntColorBG = { 0, 0, 0 }; /* Transparent font background (CLUT value 0). */
 	// The debug font clut is at tx, ty + 128
 	// tx = bg color
 	// tx + 1 = fg color
